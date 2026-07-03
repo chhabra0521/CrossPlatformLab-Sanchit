@@ -1,0 +1,42 @@
+name: Multi-OS Testing - Sanchit Chhabra
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intro Message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS Information
+        run: uname -a
+
+      - name: Create Test File
+        run: echo "Ubuntu test by Sanchit Chhabra" > test-ubuntu.txt
+
+      - name: Display File Contents
+        run: cat test-ubuntu.txt
+
+      - name: Outro Message
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Intro Message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS Information
+        run: systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+
+      - name: Create Test File
+        run: echo "Windows test by Sanchit Chhabra" > test-windows.txt
+
+      - name: Display File Contents
+        run: type test-windows.txt
+
+      - name: Outro Message
+        run: echo "Windows tests completed"
